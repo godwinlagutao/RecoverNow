@@ -31,7 +31,7 @@ const List<Mood> moods = [
   Mood(key: 'sad', label: 'Sad', icon: Icons.cloud, color: _softBlue),
   Mood(key: 'angry', label: 'Angry', icon: Icons.local_fire_department, color: _softRed),
   Mood(key: 'urge', label: 'Urge', icon: Icons.warning_amber_rounded, color: _orange),
-  Mood(key: 'numb', label: 'Numb', icon: Icons.blur_on, color: _black),
+  Mood(key: 'numb', label: 'Numb', icon: Icons.blur_on, color: Color.fromARGB(255, 67, 67, 67)),
 ];
 
 Mood moodByKey(String key) =>

@@ -132,7 +132,7 @@ Color resourceCategoryColor(ResourceCategory c) {
     case ResourceCategory.emergency:
       return const Color(0xFFF2D332);
     case ResourceCategory.tool:
-      return const Color(0xFF111111);
+      return const Color(0xFF8B7E6F);
     case ResourceCategory.mindfulness:
       return const Color(0xFF5B8DB8);
     case ResourceCategory.media:

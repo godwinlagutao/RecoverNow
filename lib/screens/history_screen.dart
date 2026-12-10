@@ -10,14 +10,14 @@ import 'journal_edit_screen.dart';
 import 'journal_view_screen.dart';
 import 'mood_picker_screen.dart';
 
-class JournalListScreen extends StatefulWidget {
-  const JournalListScreen({super.key});
+class HistoryScreen extends StatefulWidget {
+  const HistoryScreen({super.key});
 
   @override
-  State<JournalListScreen> createState() => _JournalListScreenState();
+  State<HistoryScreen> createState() => _HistoryScreenState();
 }
 
-class _JournalListScreenState extends State<JournalListScreen> {
+class _HistoryScreenState extends State<HistoryScreen> {
   final _storage = JournalStorage();
   List<JournalEntry> _entries = [];
   bool _loading = true;
@@ -257,7 +257,7 @@ class _JournalListScreenState extends State<JournalListScreen> {
                           );
                         },
                       ),
-                    const SliverToBoxAdapter(child: SizedBox(height: 96)),
+                    const SliverToBoxAdapter(child: SizedBox(height: 120)),
                   ],
                 ),
         ),

@@ -5,83 +5,85 @@ const _teal = Color(0xFF36ABA2);
 const _orange = Color(0xFFF07F35);
 const _yellow = Color(0xFFF2D332);
 const _black = Color(0xFF111111);
-const _surface = Color(0xFFFAF8F3);
+const _lightSurface = Color(0xFFFAF8F3);
+const _darkSurface = Color(0xFF1A1815);
+const _warmWhite = Color(0xFFF5F2EC);
 
-ThemeData buildTheme() {
+ThemeData buildTheme(Brightness brightness) {
+  final isDark = brightness == Brightness.dark;
+
+  final surface = isDark ? _darkSurface : _lightSurface;
+  final onSurface = isDark ? _warmWhite : _black;
+  final cardColor = isDark ? const Color(0xFF242220) : Colors.white;
+
   final scheme = ColorScheme.fromSeed(
     seedColor: _teal,
-    brightness: Brightness.light,
+    brightness: brightness,
   ).copyWith(
-    primary: _teal,
-    onPrimary: Colors.white,
-    secondary: _orange,
+    primary: isDark ? const Color(0xFF4FC3B8) : _teal,
+    onPrimary: isDark ? const Color(0xFF0E1F1D) : Colors.white,
+    secondary: isDark ? const Color(0xFFFF9A5C) : _orange,
     onSecondary: Colors.white,
     tertiary: _yellow,
     onTertiary: _black,
-    surface: _surface,
-    onSurface: _black,
-    surfaceContainerLowest: Colors.white,
+    surface: surface,
+    onSurface: onSurface,
+    surfaceContainerLowest: cardColor,
     error: const Color(0xFFB5544A),
     onError: Colors.white,
   );
 
   return ThemeData(
     useMaterial3: true,
+    brightness: brightness,
     colorScheme: scheme,
-    scaffoldBackgroundColor: _surface,
+    scaffoldBackgroundColor: surface,
     appBarTheme: AppBarTheme(
-      backgroundColor: _surface,
-      foregroundColor: _black,
+      backgroundColor: surface,
+      foregroundColor: onSurface,
       elevation: 0,
       centerTitle: false,
     ),
     textTheme: GoogleFonts.interTextTheme().copyWith(
-      headlineSmall: GoogleFonts.lexend(
-        fontWeight: FontWeight.w700,
-        color: _black,
-      ),
-      titleMedium: GoogleFonts.lexend(
-        fontWeight: FontWeight.w600,
-        color: _black,
-      ),
-      bodyMedium: GoogleFonts.inter(color: _black),
-      bodySmall: GoogleFonts.inter(color: _black),
+    headlineSmall: GoogleFonts.lexend(
+      fontWeight: FontWeight.w700,
+      color: onSurface,
     ),
+    titleLarge: GoogleFonts.lexend(
+      fontWeight: FontWeight.w600,
+      color: onSurface,
+    ),
+    titleMedium: GoogleFonts.lexend(
+      fontWeight: FontWeight.w600,
+      color: onSurface,
+    ),
+    titleSmall: GoogleFonts.lexend(
+      fontWeight: FontWeight.w600,
+      color: onSurface,
+    ),
+    bodyMedium: GoogleFonts.inter(color: onSurface),
+    bodySmall: GoogleFonts.inter(color: onSurface),
+  ),
     cardTheme: CardThemeData(
       elevation: 0,
-      color: scheme.surfaceContainerLowest,
+      color: cardColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: _black.withValues(alpha: 0.06)),
+        side: BorderSide(color: onSurface.withValues(alpha: 0.06)),
       ),
       margin: EdgeInsets.zero,
     ),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: scheme.surfaceContainerLowest,
-      indicatorColor: _teal.withValues(alpha: 0.18),
-      labelTextStyle: WidgetStatePropertyAll(
-        GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600),
-      ),
-      iconTheme: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.selected)) {
-          return const IconThemeData(color: _teal);
-        }
-        return IconThemeData(color: _black.withValues(alpha: 0.6));
-      }),
-    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: _teal,
-        foregroundColor: Colors.white,
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
       ),
     ),
     iconButtonTheme: IconButtonThemeData(
-      style: IconButton.styleFrom(
-        foregroundColor: _black,
-      ),
+      style: IconButton.styleFrom(foregroundColor: onSurface),
     ),
   );
 }
