@@ -17,3 +17,4 @@ web/flutter_service_worker.js
 # Android (keep the folder, ignore local config)
 android/.gradle/
 android/local.properties
+config.yaml

@@ -190,7 +190,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             const SizedBox(height: 4),
                             Text(
                               _profile == null || _profile!.name.isEmpty
-                                  ? 'Tap your companion to personalize'
+                                  ? 'Tap your companion on the top right to personalize'
                                   : 'Take a moment for yourself',
                               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                     color: scheme.onSurface.withValues(alpha: 0.55),

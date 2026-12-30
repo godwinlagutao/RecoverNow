@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../widgets/glass_nav_bar.dart';
-import 'community_screen.dart';
+import 'practice_screen.dart';
 import 'dashboard_screen.dart';
 import 'history_screen.dart';
 import 'resources_screen.dart';
@@ -31,7 +31,7 @@ class _AppShellState extends State<AppShell> {
         themeMode: widget.themeMode,
       ),
       const HistoryScreen(),
-      const CommunityScreen(),
+      const PracticeScreen(),
       const ResourcesScreen(),
     ];
 
@@ -55,7 +55,7 @@ class _AppShellState extends State<AppShell> {
           GlassNavItem(
             icon: Icons.people_outline,
             selectedIcon: Icons.people,
-            label: 'Community',
+            label: 'Practice',
           ),
           GlassNavItem(
             icon: Icons.play_circle_outline,
